@@ -84,7 +84,7 @@ export async function signup(input: {
     throw new Error("An account with this email already exists.");
   }
 
-  const passwordHash = await bcrypt.hash(input.password, 12);
+  const passwordHash = await bcrypt.hash(input.password, 10);
   const user = await UserModel.create({
     name: input.name,
     email: input.email.toLowerCase(),

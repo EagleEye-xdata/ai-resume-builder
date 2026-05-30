@@ -318,6 +318,8 @@ Builder Workspace
 ### Why MongoDB + Embedded Memory Server?
 The app uses [mongodb-memory-server](https://github.com/typegoose/mongodb-memory-server) so developers can run the full stack **with zero external dependencies**. In production, swap in any MongoDB Atlas connection string via `MONGODB_URI`.
 
+> **Performance Note**: The embedded MongoDB instance is configured to run fully in-memory (no static `dbPath`), which eliminates Windows lock-file hanging issues during Next.js hot-reloads. Password hashing (bcrypt) was also optimized for faster local signup/login speeds.
+
 ### Why JWT in HTTP-only Cookies?
 Standard `localStorage` tokens are vulnerable to XSS attacks. HTTP-only cookies prevent JavaScript access, making sessions significantly more secure. The app uses short-lived **access tokens (20 min)** + long-lived **refresh tokens (30 days)** for a smooth UX.
 

@@ -29,13 +29,9 @@ export async function connectToDatabase() {
   let uri = process.env.MONGODB_URI;
 
   if (!uri) {
-    const dbPath = path.join(process.cwd(), ".data", "mongodb");
-    await fs.mkdir(dbPath, { recursive: true });
     cache.memoryServer ??= await MongoMemoryServer.create({
       instance: {
         dbName: "ai-resume-builder",
-        dbPath,
-        storageEngine: "wiredTiger",
       },
     });
     uri = cache.memoryServer.getUri();
