@@ -14,7 +14,6 @@ import {
   TrendingUp, 
   Star, 
   Layers, 
-  ChevronRight,
   FileCheck2
 } from "lucide-react";
 
@@ -226,7 +225,7 @@ export default function HomePage() {
                       ))}
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed italic">
-                      "{test.text}"
+                      &ldquo;{test.text}&rdquo;
                     </p>
                     <div className="flex items-center gap-3 pt-2">
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/10 font-bold text-sm text-indigo-500 border border-indigo-500/20">

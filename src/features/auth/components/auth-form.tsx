@@ -53,7 +53,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
       router.push("/dashboard");
       router.refresh();
-    } catch (err) {
+    } catch {
       setLoading(false);
       setError("Failed to connect to the authentication server.");
     }

@@ -37,6 +37,10 @@ import {
 import { createSampleResume } from "@/features/resumes/services/local-resume-store";
 import { resumeTemplates } from "@/features/templates/services/template-catalog";
 
+type ResumeListItem = {
+  id: string;
+};
+
 const labels: Record<ResumeSectionKey, string> = {
   summary: "Summary",
   experience: "Experience",
@@ -89,7 +93,9 @@ export function ResumeBuilder() {
       const listJson = await listResponse.json();
       const resumes = listJson.data ?? [];
       
-      let targetResume = requestedId ? resumes.find((r: any) => r.id === requestedId) : resumes[0];
+      const targetResume = requestedId
+        ? (resumes as ResumeListItem[]).find((item) => item.id === requestedId)
+        : (resumes as ResumeListItem[])[0];
 
       if (targetResume?.id) {
         const response = await fetch(`/api/resumes/${targetResume.id}`);
@@ -553,7 +559,7 @@ export function ResumeBuilder() {
                       </Button>
                     </div>
 
-                    {resume.experience.map((exp, index) => {
+                    {resume.experience.map((exp) => {
                       const isExpanded = expandedItems[exp.id] ?? false;
                       return (
                         <Card key={exp.id} className="border-border/60 bg-card/65 backdrop-blur-sm overflow-hidden">

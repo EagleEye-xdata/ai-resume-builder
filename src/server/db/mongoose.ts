@@ -1,12 +1,9 @@
 import mongoose from "mongoose";
-import fs from "node:fs/promises";
-import path from "node:path";
-import { MongoMemoryServer } from "mongodb-memory-server";
+import { shouldUseFileDb } from "@/server/db/file-db";
 
 type MongooseCache = {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
-  memoryServer: MongoMemoryServer | null;
 };
 
 const globalForMongoose = globalThis as typeof globalThis & {
@@ -16,25 +13,22 @@ const globalForMongoose = globalThis as typeof globalThis & {
 const cache = globalForMongoose.mongooseCache ?? {
   conn: null,
   promise: null,
-  memoryServer: null,
 };
 
 globalForMongoose.mongooseCache = cache;
 
 export async function connectToDatabase() {
+  if (shouldUseFileDb()) {
+    return null;
+  }
+
   if (cache.conn) {
     return cache.conn;
   }
 
-  let uri = process.env.MONGODB_URI;
-
+  const uri = process.env.MONGODB_URI;
   if (!uri) {
-    cache.memoryServer ??= await MongoMemoryServer.create({
-      instance: {
-        dbName: "ai-resume-builder",
-      },
-    });
-    uri = cache.memoryServer.getUri();
+    throw new Error("MONGODB_URI is not configured.");
   }
 
   cache.promise ??= mongoose.connect(uri, {

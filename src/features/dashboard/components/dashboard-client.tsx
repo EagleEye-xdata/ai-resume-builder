@@ -8,7 +8,6 @@ import {
   FileText, 
   LayoutTemplate, 
   Plus, 
-  Sparkles, 
   Trash2, 
   Copy, 
   ArrowRight,
@@ -56,8 +55,8 @@ export function DashboardClient() {
       if (!response.ok) throw new Error("Sign in to sync dashboard data.");
       const json = await response.json();
       setData(json.data);
-    } catch (caught: any) {
-      setError(caught.message);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Sign in to sync dashboard data.");
     } finally {
       setLoading(false);
     }
@@ -102,7 +101,7 @@ export function DashboardClient() {
       
       const json = await response.json();
       window.location.href = `/builder?id=${json.data.id}`;
-    } catch (err) {
+    } catch {
       alert("Failed to create a new resume. Please ensure you are logged in.");
     } finally {
       setActionLoading(null);
@@ -135,7 +134,7 @@ export function DashboardClient() {
 
       if (!createRes.ok) throw new Error("Could not duplicate");
       await loadDashboard();
-    } catch (err) {
+    } catch {
       alert("Duplication failed.");
     } finally {
       setActionLoading(null);
@@ -152,7 +151,7 @@ export function DashboardClient() {
       const res = await fetch(`/api/resumes/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Delete failed");
       await loadDashboard();
-    } catch (err) {
+    } catch {
       alert("Delete failed.");
     } finally {
       setActionLoading(null);
